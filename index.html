@@ -91,7 +91,7 @@ section{padding:78px 0}
 .center{text-align:center;margin-top:36px}
 
 
-.pricing{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;align-items:stretch}
+.pricing{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;align-items:stretch}
 .pcard{background:#fff;border:2px solid #e3dcf3;border-radius:24px;padding:32px 26px;text-align:center;box-shadow:0 10px 26px rgba(36,27,75,.08);display:flex;flex-direction:column}
 .pcard.hot{border-color:var(--gold);background:#fffdf6;box-shadow:0 16px 36px rgba(217,178,92,.35)}
 .pcard h3{font-family:var(--serif);color:var(--navy);font-size:21px;margin-bottom:12px}
@@ -102,7 +102,7 @@ section{padding:78px 0}
 .pcard .off{display:inline-block;align-self:center;background:var(--gold);color:var(--navy);font-weight:800;font-size:13px;letter-spacing:.05em;border-radius:99px;padding:5px 14px;margin-bottom:12px}
 .pnote{text-align:center;color:#6b6290;font-size:15.5px;margin-top:22px}
 .cov select{font:inherit;font-size:17px;padding:13px 15px;border:2px solid #cfc7e6;border-radius:12px;background:#fff;color:#241b4b;width:100%}
-@media(max-width:1000px){.pricing{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.pricing{grid-template-columns:1fr}}
+.pcard{grid-column:span 2}.pcard:nth-child(4){grid-column:2/4}.pcard:nth-child(5){grid-column:4/6}@media(max-width:1000px){.pricing{grid-template-columns:repeat(2,1fr)}.pcard,.pcard:nth-child(4),.pcard:nth-child(5){grid-column:auto}}@media(max-width:620px){.pricing{grid-template-columns:1fr}}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
 .step{background:var(--navy);color:#fff;border-radius:22px;padding:30px}
 .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--gold);color:var(--navy);font-family:var(--serif);font-weight:700;font-size:24px;margin-bottom:14px}
@@ -295,11 +295,12 @@ footer b{color:var(--gold)}
     </div>
     <div class="pricing">
       <div class="pcard"><h3>Original price</h3><div class="amt">350 EGP<small>Egyptian pounds</small></div><p>The full Al-Labib package for individual teachers.</p></div>
-      <div class="pcard hot"><span class="off">35% OFF</span><h3>Islamic Studies for Non-Arabs course subscribers</h3><div class="amt">227.50 EGP<small>Egyptian pounds</small></div><div class="was">350 EGP</div><p>For subscribers of the Islamic Studies teaching course for non-Arabs with Mustafa Mohamed.</p></div>
+      <div class="pcard hot"><span class="off">40% OFF</span><h3>Islamic Studies for Non-Arabs course subscribers</h3><div class="amt">210 EGP<small>Egyptian pounds</small></div><div class="was">350 EGP</div><p>For subscribers of the Islamic Studies teaching course for non-Arabs with Mustafa Mohamed.</p></div>
       <div class="pcard"><span class="off" style="background:#e9e3ff">FIRST COHORT</span><h3>Course first cohort</h3><div class="amt" style="font-size:30px;padding:8px 0">Special discount</div><p>A special price for the first cohort of the Islamic Studies for Non-Arabs course with Mustafa Mohamed.</p></div>
       <div class="pcard"><h3>Companies &amp; groups</h3><div class="amt" style="font-size:30px;padding:8px 0">Special discount</div><p>Teaching a team or buying for an institute or school? Message us for a special group price.</p></div>
+      <div class="pcard hot"><span class="off">40% OFF</span><h3>First edition buyers</h3><div class="amt">210 EGP<small>Egyptian pounds</small></div><div class="was">350 EGP</div><p>For everyone who bought the first edition of the book.</p></div>
     </div>
-    <p class="pnote">Choose your category in the order form below. Course subscribers may be asked to confirm their subscription.</p>
+    <p class="pnote">Choose your category in the order form below. Discounts may require confirmation (course subscription or first-edition purchase).</p>
   </div>
 </section>
 
@@ -345,7 +346,7 @@ footer b{color:var(--gold)}
         <label class="f" for="cmail"><span class="en">Your email</span><span class="ar">بريدك الإلكتروني</span></label>
         <input type="text" id="cmail" maxlength="100" inputmode="email" dir="ltr" style="text-align:left" autocapitalize="none">
         <label class="f" for="ccat"><span class="ar">فئة السعر</span></label>
-        <select id="ccat"><option value="350 EGP - Standard">السعر الأصلي: 350 جنيه</option><option value="Course subscriber - 35% off (227.50 EGP)">مشترك في دورة تدريس الدراسات الإسلامية للأعاجم: خصم 35%</option><option value="First cohort - special discount">الدفعة الأولى من دورة التدريس: خصم خاص</option><option value="Company / group - special discount">شركة أو مجموعة: خصم خاص</option></select>
+        <select id="ccat"><option value="350 EGP - Standard">السعر الأصلي: 350 جنيه</option><option value="Course subscriber - 40% off (210 EGP)">مشترك في دورة تدريس الدراسات الإسلامية للأعاجم: خصم 40%</option><option value="First cohort - special discount">الدفعة الأولى من دورة التدريس: خصم خاص</option><option value="First edition buyer - 40% off (210 EGP)">اشتريت الإصدار الأول من الكتاب: خصم 40%</option><option value="Company / group - special discount">شركة أو مجموعة: خصم خاص</option></select>
         <label class="chk"><input type="checkbox" id="cagree"><span><span class="en">I have read the covenant above and I agree to it.</span><span class="ar">قرأتُ العهد أعلاه وأوافق عليه.</span></span></label>
         <button type="submit" class="btn btn-wa" id="csend" disabled><span class="en">Agree &amp; send</span><span class="ar">أوافق وأرسل</span></button>
         <p class="hint"><span class="en">WhatsApp opens with your details and the covenant text ready to send.</span><span class="ar">يفتح واتساب برسالة فيها بياناتك ونص العهد جاهزة للإرسال.</span></p>
@@ -359,7 +360,7 @@ footer b{color:var(--gold)}
   <div class="wrap">
     <div class="sec-head"><h2><span class="en">Questions</span><span class="ar">أسئلة شائعة</span></h2></div>
     <div class="faq">
-      <details><summary><span class="en">How do I pay?</span><span class="ar">كيف أدفع؟</span></summary><p><span class="en">The original price is 350 EGP (35% off for course subscribers, special discounts for companies and groups). Send your order on WhatsApp and we will reply with the ways to pay.</span><span class="ar">راسلنا على واتساب وسنخبرك بالسعر وبطرق الدفع.</span></p></details>
+      <details><summary><span class="en">How do I pay?</span><span class="ar">كيف أدفع؟</span></summary><p><span class="en">The original price is 350 EGP (40% off for course subscribers, special discounts for companies and groups). Send your order on WhatsApp and we will reply with the ways to pay.</span><span class="ar">راسلنا على واتساب وسنخبرك بالسعر وبطرق الدفع.</span></p></details>
       <details><summary><span class="en">How do I receive the book and the website?</span><span class="ar">كيف أستلم الكتاب والموقع؟</span></summary><p><span class="en">After payment, we send you the PDF files and your access to the interactive website on WhatsApp.</span><span class="ar">بعد الدفع نرسل لك ملفات PDF ودخولك للموقع التفاعلي على واتساب.</span></p></details>
       <details><summary><span class="en">Can my students have a copy?</span><span class="ar">هل يمكن لطلابي الحصول على نسخة؟</span></summary><p><span class="en">No. You may display the book and teach from it during your lessons, but the files themselves must not be shared. Please read the covenant above.</span><span class="ar">لا. يمكنك عرض الكتاب والتدريس منه خلال دروسك، لكن لا يجوز مشاركة الملفات نفسها. يرجى قراءة العهد أعلاه.</span></p></details>
     </div>
