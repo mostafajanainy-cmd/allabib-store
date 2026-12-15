@@ -90,6 +90,19 @@ section{padding:78px 0}
 .gallery img{width:100%;border-radius:16px;border:3px solid var(--gold);box-shadow:0 14px 30px rgba(0,0,0,.35)}
 .center{text-align:center;margin-top:36px}
 
+
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.pcard{background:#fff;border:2px solid #e3dcf3;border-radius:24px;padding:32px 26px;text-align:center;box-shadow:0 10px 26px rgba(36,27,75,.08);display:flex;flex-direction:column}
+.pcard.hot{border-color:var(--gold);background:#fffdf6;box-shadow:0 16px 36px rgba(217,178,92,.35)}
+.pcard h3{font-family:var(--serif);color:var(--navy);font-size:21px;margin-bottom:12px}
+.pcard .amt{font-family:var(--serif);font-weight:700;font-size:46px;color:var(--navy);line-height:1.1}
+.pcard .amt small{display:block;font-family:var(--sans);font-size:15px;font-weight:600;color:#6b6290;margin-top:6px}
+.pcard .was{text-decoration:line-through;color:#8a82ad;font-size:18px;margin-top:6px}
+.pcard p{color:#3b3263;font-size:16.5px;margin-top:14px}
+.pcard .off{display:inline-block;align-self:center;background:var(--gold);color:var(--navy);font-weight:800;font-size:13px;letter-spacing:.05em;border-radius:99px;padding:5px 14px;margin-bottom:12px}
+.pnote{text-align:center;color:#6b6290;font-size:15.5px;margin-top:22px}
+.cov select{font:inherit;font-size:17px;padding:13px 15px;border:2px solid #cfc7e6;border-radius:12px;background:#fff;color:#241b4b;width:100%}
+@media(max-width:820px){.pricing{grid-template-columns:1fr}}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
 .step{background:var(--navy);color:#fff;border-radius:22px;padding:30px}
 .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--gold);color:var(--navy);font-family:var(--serif);font-weight:700;font-size:24px;margin-bottom:14px}
@@ -274,6 +287,21 @@ footer b{color:var(--gold)}
   </div>
 </section>
 
+<section id="pricing" style="background:#fff">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="en">Price</span><span class="ar">السعر</span></h2>
+      <p><span class="en">One complete package: the book, the interactive website and the activity workbook.</span><span class="ar">باقة كاملة: الكتاب والموقع التفاعلي وكتاب الأنشطة.</span></p>
+    </div>
+    <div class="pricing">
+      <div class="pcard"><h3>Original price</h3><div class="amt">350 EGP<small>Egyptian pounds</small></div><p>The full Al-Labib package for individual teachers.</p></div>
+      <div class="pcard hot"><span class="off">40% OFF</span><h3>Islamic Studies for Non-Arabs course subscribers</h3><div class="amt">210 EGP<small>Egyptian pounds</small></div><div class="was">350 EGP</div><p>For subscribers of the Islamic Studies teaching course for non-Arabs with Mustafa Mohamed.</p></div>
+      <div class="pcard"><h3>Companies &amp; groups</h3><div class="amt" style="font-size:30px;padding:8px 0">Special discount</div><p>Teaching a team or buying for an institute or school? Message us for a special group price.</p></div>
+    </div>
+    <p class="pnote">Choose your category in the order form below. Course subscribers may be asked to confirm their subscription.</p>
+  </div>
+</section>
+
 <section id="order">
   <div class="wrap">
     <div class="sec-head">
@@ -282,7 +310,7 @@ footer b{color:var(--gold)}
     </div>
     <div class="steps">
       <div class="step"><h3><span class="en">Message us</span><span class="ar">راسلنا</span></h3><p><span class="en">Tap the button. WhatsApp opens with your order message ready to send.</span><span class="ar">اضغط الزر فيفتح واتساب برسالة الطلب جاهزة للإرسال.</span></p></div>
-      <div class="step"><h3><span class="en">Pay</span><span class="ar">ادفع</span></h3><p><span class="en">We reply with the price and how to pay.</span><span class="ar">نرد عليك بالسعر وطريقة الدفع.</span></p></div>
+      <div class="step"><h3><span class="en">Pay</span><span class="ar">ادفع</span></h3><p><span class="en">We reply with payment details for your price category.</span><span class="ar">نرد عليك بالسعر وطريقة الدفع.</span></p></div>
       <div class="step"><h3><span class="en">Get your files</span><span class="ar">استلم ملفاتك</span></h3><p><span class="en">We send you the PDFs and your website access on WhatsApp.</span><span class="ar">نرسل لك ملفات PDF ودخولك للموقع على واتساب.</span></p></div>
     </div>
     <div class="center"><a class="btn btn-wa order" href="#"><span class="en">Order the book</span><span class="ar">اطلب الكتاب</span></a></div>
@@ -315,6 +343,8 @@ footer b{color:var(--gold)}
         <input type="text" id="cname" maxlength="80" required>
         <label class="f" for="cmail"><span class="en">Your email</span><span class="ar">بريدك الإلكتروني</span></label>
         <input type="text" id="cmail" maxlength="100" inputmode="email" dir="ltr" style="text-align:left" autocapitalize="none">
+        <label class="f" for="ccat"><span class="ar">فئة السعر</span></label>
+        <select id="ccat"><option value="350 EGP - Standard">السعر الأصلي: 350 جنيه</option><option value="Course subscriber - 40% off (210 EGP)">مشترك في دورة تدريس الدراسات الإسلامية للأعاجم: خصم 40%</option><option value="Company / group - special discount">شركة أو مجموعة: خصم خاص</option></select>
         <label class="chk"><input type="checkbox" id="cagree"><span><span class="en">I have read the covenant above and I agree to it.</span><span class="ar">قرأتُ العهد أعلاه وأوافق عليه.</span></span></label>
         <button type="submit" class="btn btn-wa" id="csend" disabled><span class="en">Agree &amp; send</span><span class="ar">أوافق وأرسل</span></button>
         <p class="hint"><span class="en">WhatsApp opens with your details and the covenant text ready to send.</span><span class="ar">يفتح واتساب برسالة فيها بياناتك ونص العهد جاهزة للإرسال.</span></p>
@@ -328,7 +358,7 @@ footer b{color:var(--gold)}
   <div class="wrap">
     <div class="sec-head"><h2><span class="en">Questions</span><span class="ar">أسئلة شائعة</span></h2></div>
     <div class="faq">
-      <details><summary><span class="en">How do I pay?</span><span class="ar">كيف أدفع؟</span></summary><p><span class="en">Message us on WhatsApp and we will tell you the price and the ways to pay.</span><span class="ar">راسلنا على واتساب وسنخبرك بالسعر وبطرق الدفع.</span></p></details>
+      <details><summary><span class="en">How do I pay?</span><span class="ar">كيف أدفع؟</span></summary><p><span class="en">The original price is 350 EGP (40% off for course subscribers, special discounts for companies and groups). Send your order on WhatsApp and we will reply with the ways to pay.</span><span class="ar">راسلنا على واتساب وسنخبرك بالسعر وبطرق الدفع.</span></p></details>
       <details><summary><span class="en">How do I receive the book and the website?</span><span class="ar">كيف أستلم الكتاب والموقع؟</span></summary><p><span class="en">After payment, we send you the PDF files and your access to the interactive website on WhatsApp.</span><span class="ar">بعد الدفع نرسل لك ملفات PDF ودخولك للموقع التفاعلي على واتساب.</span></p></details>
       <details><summary><span class="en">Can my students have a copy?</span><span class="ar">هل يمكن لطلابي الحصول على نسخة؟</span></summary><p><span class="en">No. You may display the book and teach from it during your lessons, but the files themselves must not be shared. Please read the covenant above.</span><span class="ar">لا. يمكنك عرض الكتاب والتدريس منه خلال دروسك، لكن لا يجوز مشاركة الملفات نفسها. يرجى قراءة العهد أعلاه.</span></p></details>
     </div>
@@ -358,7 +388,7 @@ footer b{color:var(--gold)}
 <script>
 // ---- Settings: edit these two lines ----
 var WHATSAPP = "201127213332";
-var PRICE_EN = ""; // example: "250 EGP". Leave empty to hide the price.
+var PRICE_EN = "350 EGP"; // example: "250 EGP". Leave empty to hide the price.
 var PRICE_AR = ""; // example: "250 جنيه". Leave empty to hide the price.
 // ----------------------------------------
 var MSG = {
@@ -382,9 +412,9 @@ document.getElementById("covform").addEventListener("submit", function(e){
   e.preventDefault(); chk(); if (cs.disabled) return;
   var l = "ar", nm = cn.value.trim(), d = new Date().toISOString().slice(0,10);
   var cov = "أُقِرُّ أنا المشتري لهذا الكتاب وأُشهِدُ الله تعالى العليم بما في الصدور، أنني اشتريت هذا الكتاب بقصد الانتفاع الشخصي وعرضه لطلابي والشرح لهم منه فقط، وأتعهد أمام الله جلّ جلاله بألّا أُخرج هذا الكتاب من حيازتي، ولا أنسخه، ولا أوزّعه، ولا أُرسله إلى أحد بغير إذن مؤلفه، وأستحضر في ذلك مراقبة الله تعالى الذي لا يخفى عليه خافية.";
-  var em = cm.value.trim();
+  var em = cm.value.trim(), cat = document.getElementById("ccat").selectedOptions[0].textContent;
   var m = (l === "ar")
-    ? "السلام عليكم، أود طلب كتاب اللبيب في معرفة الحبيب (كتاب السيرة والموقع التفاعلي وكتاب الأنشطة).\n\nالاسم: " + nm + "\nالبريد الإلكتروني: " + em + "\nالتاريخ: " + d + "\n\nعهد ملكية الكتاب:\n" + cov
+    ? "السلام عليكم، أود طلب كتاب اللبيب في معرفة الحبيب (كتاب السيرة والموقع التفاعلي وكتاب الأنشطة).\n\nالاسم: " + nm + "\nالبريد الإلكتروني: " + em + "\nفئة السعر: " + cat + "\nالتاريخ: " + d + "\n\nعهد ملكية الكتاب:\n" + cov
     : "Hello, I would like to order Al-Labib fi Ma‘rifat al-Habib (Seerah book, interactive website and activity workbook).\n\nName: " + nm + "\nEmail: " + em + "\nDate: " + d + "\n\nBook Ownership Covenant (I have read it and I agree):\n" + cov;
   window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(m), "_blank", "noopener");
 });
